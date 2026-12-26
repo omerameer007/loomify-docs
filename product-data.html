@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product data: metafields, metaobjects and tags · Loomify documentation</title>
+<meta name="description" content="How to set up and use the Loomify Shopify theme by Themora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>:root {
+  --ground: #F3EFE6; --ground-deep: #E9E3D6; --ink: #1D1B18; --ink-soft: #5C564C;
+  --thread: #CBC3B3; --field: #867E71; --dye: #2F3E66; --dye-hover: #22304F;
+  --display: 'Newsreader', 'Libre Caslon Text', Georgia, serif;
+  --text: 'Work Sans', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --side: 20px;
+}
+@media (min-width: 768px) { :root { --side: 24px; } }
+@media (min-width: 1100px) { :root { --side: 48px; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 clamp(16px, 0.9rem + 0.2vw, 17px)/1.6 var(--text); }
+a { color: var(--dye); text-underline-offset: 0.18em; }
+a:hover { color: var(--dye-hover); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--dye); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: var(--side); top: 8px; background: var(--ground); padding: 8px 12px; z-index: 10; }
+
+.masthead { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 16px var(--side); border-bottom: 1px solid var(--thread); max-width: 1440px; margin: 0 auto; }
+.masthead__name { font: 400 26px/1.1 var(--display); color: var(--ink); text-decoration: none; }
+.masthead__meta { font: 400 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
+.masthead__support { margin-left: auto; font-weight: 500; }
+
+.layout { max-width: 1440px; margin: 0 auto; padding: 0 var(--side); }
+.rail { display: none; }
+.contents { border-bottom: 1px solid var(--thread); }
+.contents summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 48px; font: 400 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; }
+.contents summary::-webkit-details-marker { display: none; }
+.contents summary::after { content: '+'; font-size: 18px; }
+.contents[open] summary::after { content: '−'; }
+.contents nav { padding-bottom: 16px; }
+.rail__list, .rail__extra { list-style: none; margin: 0; padding: 0; }
+.rail__list { display: grid; gap: 2px; }
+.rail a { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; min-height: 32px; color: var(--ink); text-decoration: none; font-size: 15px; }
+.rail a:hover { color: var(--dye); }
+.rail a[aria-current="page"] { color: var(--dye); font-weight: 500; }
+.rail__no { font: 400 12px/1 var(--mono); color: var(--ink-soft); min-width: 2ch; }
+.rail__extra { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--thread); display: flex; gap: 20px; }
+@media (max-width: 1099px) {
+  .rail__list { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: 24px; }
+}
+@media (min-width: 1100px) {
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; }
+  .contents { display: none; }
+  .rail { display: block; padding: 40px 0; position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; }
+}
+
+.content { padding: 40px 0 96px; max-width: 62rem; }
+.content > * { max-width: 62ch; }
+.content > .table, .content > pre, .content > .pager { max-width: none; }
+.running-head { font: 400 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--thread); max-width: none; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.1; scroll-margin-top: 16px; }
+h1 { font-size: clamp(32px, 1.6rem + 2.4vw, 56px); margin: 24px 0 24px; }
+h2 { font-size: clamp(26px, 1.4rem + 1vw, 36px); margin: 64px 0 16px; padding-top: 24px; border-top: 1px solid var(--thread); }
+h3 { font-size: clamp(21px, 1.2rem + 0.4vw, 26px); margin: 40px 0 12px; }
+h4 { font-size: 19px; margin: 32px 0 8px; }
+p, ul, ol { margin: 0 0 16px; }
+ul, ol { padding-left: 1.3em; }
+li { margin-bottom: 6px; }
+li > ul, li > ol, li > pre { margin-top: 8px; }
+strong { font-weight: 500; }
+em { font-family: var(--display); font-style: italic; font-size: 1.05em; }
+code { font: 400 0.86em/1.4 var(--mono); background: var(--ground-deep); padding: 1px 5px; }
+pre { background: var(--ground-deep); border-top: 1px solid var(--thread); border-bottom: 1px dashed var(--field); padding: 16px; overflow-x: auto; margin: 0 0 16px; }
+pre code { background: none; padding: 0; font-size: 13px; }
+.table { overflow-x: auto; margin: 0 0 24px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { font: 400 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); text-align: left; padding: 8px 16px 8px 0; border-bottom: 1px solid var(--ink); }
+td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--thread); vertical-align: top; }
+.button { display: inline-block; background: var(--ink); color: var(--ground); padding: 14px 24px; font-weight: 500; text-decoration: none; min-height: 44px; }
+.button:hover { background: var(--dye); color: var(--ground); }
+
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 16px; border-top: 1px dashed var(--field); }
+.pager a { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); max-width: 48%; }
+.pager a:hover { color: var(--dye); }
+.pager span { font: 400 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
+.pager__next { text-align: right; margin-left: auto; }
+
+.colophon { max-width: 1440px; margin: 0 auto; padding: 24px var(--side) 40px; border-top: 1px solid var(--thread); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 400 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="masthead">
+  <a class="masthead__name" href="index.html">Loomify</a>
+  <span class="masthead__meta">Documentation · v1.0.0</span>
+  <a class="masthead__support" href="support.html">Support</a>
+</header>
+<div class="layout">
+  <details class="contents"><summary>Contents</summary><nav aria-label="Documentation, phone">
+  <ol class="rail__list"><li><a href="index.html"><span class="rail__no">01</span>Getting started</a></li><li><a href="theme-settings.html"><span class="rail__no">02</span>Theme settings</a></li><li><a href="header-menus-footer.html"><span class="rail__no">03</span>Header, menus and footer</a></li><li><a href="sections.html"><span class="rail__no">04</span>Homepage and page sections</a></li><li><a href="product-page.html"><span class="rail__no">05</span>Product page</a></li><li><a href="product-data.html" aria-current="page"><span class="rail__no">06</span>Product data</a></li><li><a href="collection-search-journal.html"><span class="rail__no">07</span>Collection, search and Journal</a></li><li><a href="bag-and-cart.html"><span class="rail__no">08</span>Bag and cart</a></li><li><a href="customer-accounts.html"><span class="rail__no">09</span>Customer accounts</a></li><li><a href="page-templates.html"><span class="rail__no">10</span>Page templates</a></li><li><a href="troubleshooting.html"><span class="rail__no">11</span>Troubleshooting and FAQ</a></li></ol>
+  <ul class="rail__extra"><li><a href="support.html">Support</a></li><li><a href="changelog.html">Changelog</a></li></ul>
+</nav></details><div class="rail"><nav aria-label="Documentation">
+  <ol class="rail__list"><li><a href="index.html"><span class="rail__no">01</span>Getting started</a></li><li><a href="theme-settings.html"><span class="rail__no">02</span>Theme settings</a></li><li><a href="header-menus-footer.html"><span class="rail__no">03</span>Header, menus and footer</a></li><li><a href="sections.html"><span class="rail__no">04</span>Homepage and page sections</a></li><li><a href="product-page.html"><span class="rail__no">05</span>Product page</a></li><li><a href="product-data.html" aria-current="page"><span class="rail__no">06</span>Product data</a></li><li><a href="collection-search-journal.html"><span class="rail__no">07</span>Collection, search and Journal</a></li><li><a href="bag-and-cart.html"><span class="rail__no">08</span>Bag and cart</a></li><li><a href="customer-accounts.html"><span class="rail__no">09</span>Customer accounts</a></li><li><a href="page-templates.html"><span class="rail__no">10</span>Page templates</a></li><li><a href="troubleshooting.html"><span class="rail__no">11</span>Troubleshooting and FAQ</a></li></ol>
+  <ul class="rail__extra"><li><a href="support.html">Support</a></li><li><a href="changelog.html">Changelog</a></li></ul>
+</nav></div>
+  <main id="content" class="content">
+    <p class="running-head">06 — Product data: metafields, metaobjects and tags</p>
+    <h1>Product data: metafields, metaobjects and tags</h1>
+<p>The theme never creates metafields and never assumes a fixed namespace or key. Create the definitions below in <strong>Settings &gt; Custom data</strong>, then connect them in the theme editor with <strong>Connect dynamic source</strong>. The keys shown (such as <code>custom.batch</code>) are suggestions; any namespace and key works.</p>
+<p>Test with a product that has no data at all: every ticket, table and panel hides its empty rows.</p>
+<h3 id="6-1-summary">6.1 Summary</h3>
+<div class="table"><table><thead><tr><th scope="col">Definition</th><th scope="col">Owner</th><th scope="col">Type</th><th scope="col">Connect to</th></tr></thead><tbody><tr><td>Piece number</td><td>Product</td><td>Single line text</td><td>Product ticket &gt; Piece number</td></tr><tr><td>Batch</td><td>Product</td><td>Single line text</td><td>Product ticket &gt; Batch</td></tr><tr><td>Batch size</td><td>Product</td><td>Integer</td><td>Product ticket &gt; Pieces in the batch</td></tr><tr><td>Cloth</td><td>Product</td><td>Single line text</td><td>Product ticket &gt; Cloth</td></tr><tr><td>Mill</td><td>Product</td><td>Single line text</td><td>Product ticket &gt; Mill</td></tr><tr><td>Made by</td><td>Product</td><td>Single line text</td><td>Product ticket &gt; Made by</td></tr><tr><td>Origin</td><td>Product</td><td>Single line text</td><td>Product ticket &gt; Origin</td></tr><tr><td>Lead time</td><td>Product or variant</td><td>Single line text or Integer (days)</td><td>Lead time &gt; Made-to-order lead time</td></tr><tr><td>Next batch</td><td>Product</td><td>Date</td><td>Lead time &gt; Next batch date, and Batch release &gt; Release date</td></tr><tr><td>Fit</td><td>Product</td><td>Single line text</td><td>Fit note &gt; Fit</td></tr><tr><td>Model height</td><td>Product</td><td>Single line text</td><td>Fit note &gt; Model height</td></tr><tr><td>Model size</td><td>Product</td><td>Single line text</td><td>Fit note &gt; Size the model wears</td></tr><tr><td>Measurements</td><td>Product</td><td>Multi-line text</td><td>Chapter: Fit &gt; Measurements</td></tr><tr><td>Material</td><td>Product</td><td>Metaobject (Material)</td><td>Product information &gt; Material</td></tr><tr><td>Care</td><td>Product</td><td>Metaobject (Care)</td><td>Product information &gt; Care guide</td></tr><tr><td>Complete the look</td><td>Product</td><td>Product, list of products</td><td>Chapter: Complete the look &gt; Products</td></tr><tr><td>Size guide</td><td>Product</td><td>Page</td><td>Variant picker &gt; Size guide page (optional, per product)</td></tr></tbody></table></div>
+<p>Shopify's standard metafields used without setup: the category metafield <strong>Fabric</strong> (cloth fallback) and <code>reviews.rating</code> / <code>reviews.rating_count</code> (from review apps).</p>
+<h3 id="6-2-material-metaobject-material-record-and-lens">6.2 Material metaobject (Material record and lens)</h3>
+<p>Create a metaobject definition:</p>
+<ul><li><strong>Name:</strong> Material</li><li><strong>Type (handle):</strong> <code>material</code> (must be exactly this; the theme's Material setting asks for this type)</li><li><strong>Access:</strong> Storefronts on. Optional: turn on <strong>Web pages</strong> to give each material its own page (it uses the theme's Material page template).</li></ul>
+<p>Fields (keys must match exactly; any field can be left empty and its row hides):</p>
+<div class="table"><table><thead><tr><th scope="col">Field name</th><th scope="col">Key</th><th scope="col">Type</th></tr></thead><tbody><tr><td>Name</td><td><code>name</code></td><td>Single line text (set it as the display name)</td></tr><tr><td>Texture</td><td><code>texture</code></td><td>File (images only)</td></tr><tr><td>Description</td><td><code>description</code></td><td>Multi-line text</td></tr><tr><td>Composition</td><td><code>composition</code></td><td>Single line text</td></tr><tr><td>Weight</td><td><code>weight</code></td><td>Single line text (for example "310 gsm")</td></tr><tr><td>Mill</td><td><code>mill</code></td><td>Single line text</td></tr><tr><td>Origin</td><td><code>origin</code></td><td>Single line text (for example "Prato, IT")</td></tr><tr><td>Certification</td><td><code>certification</code></td><td>Single line text (for example "GOTS")</td></tr><tr><td>Care</td><td><code>care</code></td><td>Multi-line text</td></tr><tr><td>Pieces in this cloth</td><td><code>products</code></td><td>Product, list of products</td></tr></tbody></table></div>
+<p><strong>Pieces in this cloth:</strong> Shopify themes can't look up which products point at a material, so list them here. The product being viewed is left out automatically.</p>
+<p>Then create a <strong>product metafield</strong> <strong>Material</strong> of type <strong>Metaobject</strong>, one Material entry (for example <code>custom.material</code>), and connect <strong>Product information &gt; Material</strong> to it. The Cloth chapter then links to the Material lens, and the ticket uses the material's name when the Cloth field is empty.</p>
+<h3 id="6-3-garment-measurements-fit-chapter">6.3 Garment measurements (Fit chapter)</h3>
+<ul><li>Product metafield <strong>Measurements</strong>: Multi-line text. Connect it to <strong>Chapter: Fit &gt; Measurements</strong>.</li><li>One row per line, cells split by <code>|</code> (rows pasted from a spreadsheet keep their tabs, which also work). The first row holds the sizes; each row after it is one measurement:<pre><code>Size | S | M | L
+Chest | 54 | 57 | 60
+Length | 72 | 74 | 76</code></pre></li><li>Use the same size names as the product's size option, so the table can mark the size the shopper picked. The size picker then shows a <strong>Measurements</strong> link to the table.</li><li><strong>Note under the table</strong> (default "Garment measured flat, in centimetres.") says how and in which unit you measured.</li><li>The table hides without a size row and at least one measurement row. Lines with one cell are skipped; a short row shows "–" in empty cells.</li></ul>
+<h3 id="6-4-batch-tally">6.4 Batch tally</h3>
+<ul><li><strong>Batch size</strong> (Integer) connected to <strong>Product ticket &gt; Pieces in the batch</strong>, and optionally <strong>Batch</strong> (Single line text, "03") connected to <strong>Product ticket &gt; Batch</strong>.</li><li>Turn on <strong>Track quantity</strong> for every variant. The tally reads <code>BATCH 03 · ||||||||···· 41 of 60 left</code> from real stock.</li><li>It hides when any variant is untracked, when no batch size is set, or when stock is larger than the batch size.</li><li>The <strong>Batch tally</strong> block is in the default product template.</li></ul>
+<h3 id="6-5-care-metaobject-care-chapter-and-material-lens">6.5 Care metaobject (Care chapter and Material lens)</h3>
+<p>Create a metaobject definition:</p>
+<ul><li><strong>Name:</strong> Care</li><li><strong>Type (handle):</strong> <code>care</code> (must be exactly this)</li><li><strong>Access:</strong> Storefronts on</li></ul>
+<div class="table"><table><thead><tr><th scope="col">Field name</th><th scope="col">Key</th><th scope="col">Type</th></tr></thead><tbody><tr><td>Name</td><td><code>name</code></td><td>Single line text (display name, such as "Washed linen"; not shown on the store)</td></tr><tr><td>Wash</td><td><code>wash</code></td><td>Single line text ("Cool wash, 30°C, inside out")</td></tr><tr><td>Dry</td><td><code>dry</code></td><td>Single line text ("Dry flat, out of the sun")</td></tr><tr><td>Iron</td><td><code>iron</code></td><td>Single line text ("Warm iron while damp")</td></tr><tr><td>Notes</td><td><code>notes</code></td><td>Multi-line text (storing, mending)</td></tr></tbody></table></div>
+<p>One Care entry can serve many products. Create a <strong>product metafield</strong> <strong>Care</strong> of type <strong>Metaobject</strong>, one Care entry (for example <code>custom.care</code>), and connect <strong>Product information &gt; Care guide</strong> to it. The Care chapter shows the care label after your chapter text. When the product also has a Material, the Material lens shows the product's care label instead of the material's care text.</p>
+<p><strong>Repair request link:</strong> in <strong>Chapter: Care</strong>, set <strong>Repair request page</strong> to your contact page and, if you like, the <strong>Link text</strong>. The link opens the contact form with "Repair request: &lt;piece name&gt;" already started, and the piece's name arrives in a "Piece to repair" field. It shows only when the Care chapter has care details or text.</p>
+<h3 id="6-6-next-batch-sold-out-pieces">6.6 Next batch (sold-out pieces)</h3>
+<ul><li>Product metafield <strong>Next batch</strong>: Date (for example <code>custom.next_batch</code>). Connect it to <strong>Lead time &gt; Next batch date</strong>.</li><li>A sold-out piece then reads "Sold out, next batch 20 March" in the lead line (with the year when it isn't this year). The product ticket shows the batch and "Sold out" without repeating the date.</li><li>Connect the same metafield to the product template's <strong>Batch release</strong> section <strong>Release date</strong> (section <a href="product-page.html#5-6-next-batch-for-a-piece">5.6</a>).</li><li>Cards, search results, Index rows and the bag use a <code>next:</code> tag instead (section <a href="product-data.html#6-9-product-facts-from-tags-cards-bag-and-search-results">6.9</a>).</li><li>A date that has passed is hidden everywhere. Words ("Late spring") always show as written, so remove the tag once the batch is in.</li></ul>
+<h3 id="6-7-fit-note-and-lead-time">6.7 Fit note and lead time</h3>
+<ul><li><strong>Fit note</strong> block: <strong>Fit</strong> ("Relaxed through the body. Size down for a closer fit."), <strong>Model height</strong> ("183 cm"), <strong>Size the model wears</strong>. Connect each to a metafield; empty lines hide.</li><li><strong>Lead time</strong> block: <strong>Made-to-order lead time</strong>, a product or variant metafield (a variant metafield lets each size have its own). A whole number counts as days; text such as "3–4 weeks" shows as written.</li></ul>
+<p>When a made-to-order piece goes in the bag, the theme records its lead time on the order line as a hidden property, <code>_lead_time</code>. Shopify hides properties that start with an underscore from customers; you see it in the order in your admin.</p>
+<h3 id="6-8-complete-the-look">6.8 Complete the look</h3>
+<p>Create a product metafield <strong>Complete the look</strong> of type <strong>Product, list of products</strong> and connect <strong>Chapter: Complete the look &gt; Products</strong> to it. Choose the picks on each product. The chapter hides when a product has none.</p>
+<h3 id="6-9-product-facts-from-tags-cards-bag-and-search-results">6.9 Product facts from tags (cards, bag and search results)</h3>
+<p>Shopify themes can't read a dynamic source for every product in a list, so product cards, Index rows, bag lines and search results read a few facts from <strong>product tags</strong>. Add them in the product's <strong>Tags</strong> field. The part before the colon ignores capitals, and the space after it is optional.</p>
+<div class="table"><table><thead><tr><th scope="col">Tag</th><th scope="col">Shows</th><th scope="col">Example</th></tr></thead><tbody><tr><td><code>cloth:</code></td><td>The cloth in the card ticket</td><td><code>cloth:Organic cotton twill</code></td></tr><tr><td><code>origin:</code></td><td>"Made in …"</td><td><code>origin:Porto, PT</code></td></tr><tr><td><code>batch:</code></td><td>The batch number</td><td><code>batch:03</code></td></tr><tr><td><code>lead:</code></td><td>Made-to-order lead time (days, or text as written)</td><td><code>lead:21</code> or <code>lead:3–4 weeks</code></td></tr><tr><td><code>next:</code></td><td>When the next batch is due, on sold-out pieces (a past date is hidden)</td><td><code>next:2027-03-20</code> or <code>next:March</code></td></tr></tbody></table></div>
+<p><strong>Where the cloth comes from, in order:</strong></p>
+<ol><li>On the product page only: <strong>Product ticket &gt; Cloth</strong> (usually a metafield), then the name of the connected <strong>Material</strong>.</li><li>Everywhere: a <code>cloth:</code> tag.</li><li>Everywhere: Shopify's standard category metafield <strong>Fabric</strong> (in the product's <strong>Category metafields</strong>). The theme shows the first two names, such as "Cotton, Linen".</li></ol>
+<p>With none of these, the cloth is left out. A <code>cloth:</code> tag wins over Fabric, so you can be more precise ("Organic cotton twill" instead of "Cotton"). On the product page, the ticket's Origin and Batch also fall back to the <code>origin:</code> and <code>batch:</code> tags, and the lead time to the <code>lead:</code> tag.</p>
+<p><strong>Status words</strong> on cards (Sold out, Made to order, Last 3, Sale, New) come from real inventory, prices and publish dates, never from tags. There is no fake urgency.</p>
+    <nav class="pager" aria-label="Previous and next"><a class="pager__prev" href="product-page.html"><span>Previous</span>Product page</a><a class="pager__next" href="collection-search-journal.html"><span>Next</span>Collection, search and Journal</a></nav>
+  </main>
+</div>
+<footer class="colophon"><span>Loomify · a Shopify theme by Themora</span><a href="support.html">Support</a></footer>
+</body>
+</html>

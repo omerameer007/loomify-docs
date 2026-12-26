@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer accounts · Loomify documentation</title>
+<meta name="description" content="How to set up and use the Loomify Shopify theme by Themora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>:root {
+  --ground: #F3EFE6; --ground-deep: #E9E3D6; --ink: #1D1B18; --ink-soft: #5C564C;
+  --thread: #CBC3B3; --field: #867E71; --dye: #2F3E66; --dye-hover: #22304F;
+  --display: 'Newsreader', 'Libre Caslon Text', Georgia, serif;
+  --text: 'Work Sans', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --side: 20px;
+}
+@media (min-width: 768px) { :root { --side: 24px; } }
+@media (min-width: 1100px) { :root { --side: 48px; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 clamp(16px, 0.9rem + 0.2vw, 17px)/1.6 var(--text); }
+a { color: var(--dye); text-underline-offset: 0.18em; }
+a:hover { color: var(--dye-hover); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--dye); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: var(--side); top: 8px; background: var(--ground); padding: 8px 12px; z-index: 10; }
+
+.masthead { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 16px var(--side); border-bottom: 1px solid var(--thread); max-width: 1440px; margin: 0 auto; }
+.masthead__name { font: 400 26px/1.1 var(--display); color: var(--ink); text-decoration: none; }
+.masthead__meta { font: 400 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
+.masthead__support { margin-left: auto; font-weight: 500; }
+
+.layout { max-width: 1440px; margin: 0 auto; padding: 0 var(--side); }
+.rail { display: none; }
+.contents { border-bottom: 1px solid var(--thread); }
+.contents summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 48px; font: 400 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; }
+.contents summary::-webkit-details-marker { display: none; }
+.contents summary::after { content: '+'; font-size: 18px; }
+.contents[open] summary::after { content: '−'; }
+.contents nav { padding-bottom: 16px; }
+.rail__list, .rail__extra { list-style: none; margin: 0; padding: 0; }
+.rail__list { display: grid; gap: 2px; }
+.rail a { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; min-height: 32px; color: var(--ink); text-decoration: none; font-size: 15px; }
+.rail a:hover { color: var(--dye); }
+.rail a[aria-current="page"] { color: var(--dye); font-weight: 500; }
+.rail__no { font: 400 12px/1 var(--mono); color: var(--ink-soft); min-width: 2ch; }
+.rail__extra { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--thread); display: flex; gap: 20px; }
+@media (max-width: 1099px) {
+  .rail__list { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: 24px; }
+}
+@media (min-width: 1100px) {
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; }
+  .contents { display: none; }
+  .rail { display: block; padding: 40px 0; position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; }
+}
+
+.content { padding: 40px 0 96px; max-width: 62rem; }
+.content > * { max-width: 62ch; }
+.content > .table, .content > pre, .content > .pager { max-width: none; }
+.running-head { font: 400 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--thread); max-width: none; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.1; scroll-margin-top: 16px; }
+h1 { font-size: clamp(32px, 1.6rem + 2.4vw, 56px); margin: 24px 0 24px; }
+h2 { font-size: clamp(26px, 1.4rem + 1vw, 36px); margin: 64px 0 16px; padding-top: 24px; border-top: 1px solid var(--thread); }
+h3 { font-size: clamp(21px, 1.2rem + 0.4vw, 26px); margin: 40px 0 12px; }
+h4 { font-size: 19px; margin: 32px 0 8px; }
+p, ul, ol { margin: 0 0 16px; }
+ul, ol { padding-left: 1.3em; }
+li { margin-bottom: 6px; }
+li > ul, li > ol, li > pre { margin-top: 8px; }
+strong { font-weight: 500; }
+em { font-family: var(--display); font-style: italic; font-size: 1.05em; }
+code { font: 400 0.86em/1.4 var(--mono); background: var(--ground-deep); padding: 1px 5px; }
+pre { background: var(--ground-deep); border-top: 1px solid var(--thread); border-bottom: 1px dashed var(--field); padding: 16px; overflow-x: auto; margin: 0 0 16px; }
+pre code { background: none; padding: 0; font-size: 13px; }
+.table { overflow-x: auto; margin: 0 0 24px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { font: 400 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); text-align: left; padding: 8px 16px 8px 0; border-bottom: 1px solid var(--ink); }
+td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--thread); vertical-align: top; }
+.button { display: inline-block; background: var(--ink); color: var(--ground); padding: 14px 24px; font-weight: 500; text-decoration: none; min-height: 44px; }
+.button:hover { background: var(--dye); color: var(--ground); }
+
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 16px; border-top: 1px dashed var(--field); }
+.pager a { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); max-width: 48%; }
+.pager a:hover { color: var(--dye); }
+.pager span { font: 400 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
+.pager__next { text-align: right; margin-left: auto; }
+
+.colophon { max-width: 1440px; margin: 0 auto; padding: 24px var(--side) 40px; border-top: 1px solid var(--thread); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 400 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="masthead">
+  <a class="masthead__name" href="index.html">Loomify</a>
+  <span class="masthead__meta">Documentation · v1.0.0</span>
+  <a class="masthead__support" href="support.html">Support</a>
+</header>
+<div class="layout">
+  <details class="contents"><summary>Contents</summary><nav aria-label="Documentation, phone">
+  <ol class="rail__list"><li><a href="index.html"><span class="rail__no">01</span>Getting started</a></li><li><a href="theme-settings.html"><span class="rail__no">02</span>Theme settings</a></li><li><a href="header-menus-footer.html"><span class="rail__no">03</span>Header, menus and footer</a></li><li><a href="sections.html"><span class="rail__no">04</span>Homepage and page sections</a></li><li><a href="product-page.html"><span class="rail__no">05</span>Product page</a></li><li><a href="product-data.html"><span class="rail__no">06</span>Product data</a></li><li><a href="collection-search-journal.html"><span class="rail__no">07</span>Collection, search and Journal</a></li><li><a href="bag-and-cart.html"><span class="rail__no">08</span>Bag and cart</a></li><li><a href="customer-accounts.html" aria-current="page"><span class="rail__no">09</span>Customer accounts</a></li><li><a href="page-templates.html"><span class="rail__no">10</span>Page templates</a></li><li><a href="troubleshooting.html"><span class="rail__no">11</span>Troubleshooting and FAQ</a></li></ol>
+  <ul class="rail__extra"><li><a href="support.html">Support</a></li><li><a href="changelog.html">Changelog</a></li></ul>
+</nav></details><div class="rail"><nav aria-label="Documentation">
+  <ol class="rail__list"><li><a href="index.html"><span class="rail__no">01</span>Getting started</a></li><li><a href="theme-settings.html"><span class="rail__no">02</span>Theme settings</a></li><li><a href="header-menus-footer.html"><span class="rail__no">03</span>Header, menus and footer</a></li><li><a href="sections.html"><span class="rail__no">04</span>Homepage and page sections</a></li><li><a href="product-page.html"><span class="rail__no">05</span>Product page</a></li><li><a href="product-data.html"><span class="rail__no">06</span>Product data</a></li><li><a href="collection-search-journal.html"><span class="rail__no">07</span>Collection, search and Journal</a></li><li><a href="bag-and-cart.html"><span class="rail__no">08</span>Bag and cart</a></li><li><a href="customer-accounts.html" aria-current="page"><span class="rail__no">09</span>Customer accounts</a></li><li><a href="page-templates.html"><span class="rail__no">10</span>Page templates</a></li><li><a href="troubleshooting.html"><span class="rail__no">11</span>Troubleshooting and FAQ</a></li></ol>
+  <ul class="rail__extra"><li><a href="support.html">Support</a></li><li><a href="changelog.html">Changelog</a></li></ul>
+</nav></div>
+  <main id="content" class="content">
+    <p class="running-head">09 — Customer accounts</p>
+    <h1>Customer accounts</h1>
+<p>Sign-in and the account pages (orders, addresses, profile) are hosted by Shopify's customer accounts, not the theme. Turn them on in <strong>Settings &gt; Customer accounts</strong>.</p>
+<p>The theme adds Shopify's account button to the header: in the top line on larger screens, beside Search and Bag on phones, and at the foot of the mobile menu. It shows only when customer accounts are on.</p>
+<ul><li><strong>Show account entry</strong> (Header section, on by default).</li><li><strong>Customer account menu</strong>: the links in the account sheet. Uses Shopify's "Customer account main menu" by default.</li></ul>
+    <nav class="pager" aria-label="Previous and next"><a class="pager__prev" href="bag-and-cart.html"><span>Previous</span>Bag and cart</a><a class="pager__next" href="page-templates.html"><span>Next</span>Page templates</a></nav>
+  </main>
+</div>
+<footer class="colophon"><span>Loomify · a Shopify theme by Themora</span><a href="support.html">Support</a></footer>
+</body>
+</html>
