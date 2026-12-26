@@ -215,7 +215,7 @@ The product page has a buy box beside the gallery, then numbered chapters (Story
 Each template keeps its own sections and settings, so a change made in the theme editor to one doesn't carry over to the other.
 
 ### 5.1 Section settings
-- **Material** and **Care guide**: connect these to your Material and Care metafields (sections 6.2 and 6.5).
+- **Material metafield** and **Care metafield**: the namespace and key of your Material and Care metafields, such as `custom.material` and `custom.care` (the defaults). If yours use those names there's nothing to change; empty a field to turn that feature off (sections 6.2 and 6.5).
 - **Gallery layout**, **Media shape**, **Show plate captions**, **Zoom images on hover**, **Open images in full screen on click**.
 - **Show breadcrumbs**, **Keep product information in view while scrolling**, **Show contents list**, **Show sticky add bar on phones**.
 - **Offer back-in-stock alerts**: a "Notify me" button on sold-out variants. Requests reach your store email through the contact form; restock emails are not sent automatically.
@@ -299,8 +299,8 @@ Test with a product that has no data at all: every ticket, table and panel hides
 | Model height | Product | Single line text | Fit note > Model height |
 | Model size | Product | Single line text | Fit note > Size the model wears |
 | Measurements | Product | Multi-line text | Chapter: Fit > Measurements |
-| Material | Product | Metaobject (Material) | Product information > Material |
-| Care | Product | Metaobject (Care) | Product information > Care guide |
+| Material | Product | Metaobject (Material) | Product information > Material metafield (default `custom.material`) |
+| Care | Product | Metaobject (Care) | Product information > Care metafield (default `custom.care`) |
 | Complete the look | Product | Product, list of products | Chapter: Complete the look > Products |
 | Size guide | Product | Page | Variant picker > Size guide page (optional, per product) |
 
@@ -331,7 +331,7 @@ Fields (keys must match exactly; any field can be left empty and its row hides):
 
 **Pieces in this cloth:** Shopify themes can't look up which products point at a material, so list them here. The product being viewed is left out automatically.
 
-Then create a **product metafield** **Material** of type **Metaobject**, one Material entry (for example `custom.material`), and connect **Product information > Material** to it. The Cloth chapter then links to the Material lens, and the ticket uses the material's name when the Cloth field is empty.
+Then create a **product metafield** **Material** of type **Metaobject**, one Material entry (for example `custom.material`), and make sure **Product information > Material metafield** holds its namespace and key. The default is `custom.material`, so with that name there's nothing to set. (Shopify only lets themes pick standard metaobject types in settings, so this one is named rather than picked.) The Cloth chapter then links to the Material lens, and the ticket uses the material's name when the Cloth field is empty.
 
 ### 6.3 Garment measurements (Fit chapter)
 
@@ -371,7 +371,7 @@ Create a metaobject definition:
 | Iron | `iron` | Single line text ("Warm iron while damp") |
 | Notes | `notes` | Multi-line text (storing, mending) |
 
-One Care entry can serve many products. Create a **product metafield** **Care** of type **Metaobject**, one Care entry (for example `custom.care`), and connect **Product information > Care guide** to it. The Care chapter shows the care label after your chapter text. When the product also has a Material, the Material lens shows the product's care label instead of the material's care text.
+One Care entry can serve many products. Create a **product metafield** **Care** of type **Metaobject**, one Care entry (for example `custom.care`), and make sure **Product information > Care metafield** holds its namespace and key (default `custom.care`). The Care chapter shows the care label after your chapter text. When the product also has a Material, the Material lens shows the product's care label instead of the material's care text.
 
 **Repair request link:** in **Chapter: Care**, set **Repair request page** to your contact page and, if you like, the **Link text**. The link opens the contact form with "Repair request: <piece name>" already started, and the piece's name arrives in a "Piece to repair" field. It shows only when the Care chapter has care details or text.
 
@@ -504,7 +504,7 @@ Dates that have passed are hidden. Use YYYY-MM-DD in the Date metafield or the `
 It shows only while the product is sold out and its next batch date is still ahead. In the theme editor it shows a short note instead.
 
 **The Material lens or care label is empty.**
-The metaobject type must be exactly `material` or `care`, its field keys must match the tables in section 6, and **Storefronts** access must be on.
+Check that **Product information > Material metafield** and **Care metafield** hold your metafields' exact namespace and key (such as `custom.material`), that the metafield's type is a single Metaobject reference, that the metaobject's field keys match the tables in section 6, and that **Storefronts** access is on.
 
 **Why are my colours showing as plain buttons instead of swatches?**
 The option name must match **Color option names** in **Theme settings > Product cards**, or use Shopify swatches on the option values.
